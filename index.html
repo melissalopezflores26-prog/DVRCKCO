@@ -179,7 +179,7 @@ h1{margin:0 24px 12px;letter-spacing:.4px}
 <body>
 <div id="app"></div>
 <script>
-var D={name:"iPhone",modelName:"iPhone 18 Pro Max",cap:512,ios:"27.3"};var DT=matchMedia("(prefers-color-scheme: dark)").matches?1:0;var DEV={modelNo:"MJW44LL/A",serial:"JQX3QP2FOX",songs:0,videos:"224",photos:"2,135",wifi:"F0:1F:C7:E9:7C:6C",imei:"353061350568239",imei2:"353061350568247",iccid:"8952009104738265011",net:"5G",carrier:"55.0"};var MODELNO=DEV.modelNo,SERIAL=DEV.serial;
+var D={name:"iPhone",modelName:"iPhone 18 Pro Max",cap:256,ios:"27.3"};var DT=matchMedia("(prefers-color-scheme: dark)").matches?1:0;var DEV={modelNo:"MJW44LL/A",serial:"JQX3QP2FOX",songs:0,videos:"224",photos:"2,135",wifi:"F0:1F:C7:E9:7C:6C",imei:"353061350568239",imei2:"353061350568247",iccid:"8952009104738265011",net:"5G",carrier:"55.0"};var MODELNO=DEV.modelNo,SERIAL=DEV.serial;
 var S=Object.assign({},D),AIR=false,busy=false,stack=[];
 var app=document.getElementById("app");
 var LAB={name:"Nombre",ios:"Versión de iOS"};
@@ -403,7 +403,7 @@ PAGES.about=function(){var u=usedGB();return {t:"Información",h:RG([
 g("",ln("Nombre",S.name,"edit:name"),ln("Versión de iOS",S.ios,"edit:ios"),vl("Nombre del modelo",S.modelName),vl("Número de modelo",MODELNO),vl("Número de serie",SERIAL)),
 g("",vl("Canciones",String(DEV.songs)),vl("Videos",NVID),vl("Fotos",NPH),vl("Apps",String(NAMES.length)),raw(R({l:"Capacidad",v:capLabel(S.cap),nc:1,a:' data-go="cap"'})),vl("Disponible",fmt(S.cap-u)+" GB")),
 g("",vl("Dirección Wi-Fi",WIFI)),
-g("",vl("Bluetooth",BTMAC),vl("Firmware del módem","6.00.10"),ln("SEID","","generic:SEID"),v2("EID",EID),vl("Bloqueo del operador","Sin restricciones")),
+g("",vl("Bluetooth",BTMAC),vl("Firmware del módem","6.00.10"),ln("SEID","","generic:SEID"),v2("EID",EID),vl("Bloqueo del operador","Sin restricción de SIM")),
 g("",raw('<div class="row st"><div class="in col"><span class="lb" style="font-weight:600">Información de cobertura</span><span class="sub">Estado de cobertura: No verificado</span></div></div>'),raw(R({l:"Consultar opciones de AppleCare+",a:' data-go="generic:Información de cobertura"'}).replace('class="row"','class="row cov"'))),
 g("Tarjeta SIM física",vl("Red",DEV.net),vl("Operador",DEV.carrier),vl("IMEI2",DEV.imei2),vl("ICCID",DEV.iccid)),
 g("Tarjeta SIM disponible",vl("IMEI",DEV.imei)),
@@ -424,9 +424,9 @@ app.addEventListener("input",function(ev){var t=ev.target;if(t.type!=="range")re
 pg.querySelectorAll('[data-sv="'+k+'"]').forEach(function(e){e.textContent=v+(k==="tsz"?" pt":" %")});applyST(k);
 if(k==="lvl"){sb();var c=pg.querySelector("#bch");if(c)c.innerHTML=bchart();var f=pg.querySelector(".bfill");if(f){f.style.width=v+"%";f.style.background=gv("lowp",0)?"#ffd60a":v<20?"#ff3b30":"#34c759"}}});
 app.addEventListener("change",function(ev){var t=ev.target;if(t.type==="checkbox"&&t.dataset.k){ST[t.dataset.k]=t.checked?1:0;if(t.dataset.k==="h24"||t.dataset.k==="lowp"||t.dataset.k==="bold"){applyST("bold");refresh()}}});
-try{var sv=JSON.parse(localStorage.getItem("cfg_v2")||"null");if(sv){if(sv.S&&CAPS.indexOf(sv.S.cap)>-1)S=Object.assign({},D,sv.S);if(sv.ST)ST=sv.ST;AIR=!!sv.AIR}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("cfg_v2")||"null");if(sv){if(sv.S&&CAPS.indexOf(sv.S.cap)>-1)S=Object.assign({},D,sv.S);if(sv.ST)ST=sv.ST;AIR=!!sv.AIR;if(sv.v!==3)S.cap=D.cap}}catch(e){}
 if(ST.theme==null)ST.theme=DT;Object.keys(ST).forEach(applyST);
-function save(){try{localStorage.setItem("cfg_v2",JSON.stringify({S:S,ST:ST,AIR:AIR}))}catch(e){}}
+function save(){try{localStorage.setItem("cfg_v2",JSON.stringify({S:S,ST:ST,AIR:AIR,v:3}))}catch(e){}}
 ["click","input","change"].forEach(function(t){app.addEventListener(t,function(){setTimeout(save,0)})});
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",save);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
